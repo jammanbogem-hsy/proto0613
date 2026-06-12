@@ -1,0 +1,1087 @@
+/* =============================================
+   components.css — Material 3 컴포넌트 (Premium Edition)
+   material-web 공식 리포에서 추출한 패턴 적용
+   리플, State Layer, Tonal Elevation 완전 구현
+   ============================================= */
+
+/* ── 리셋 & 기본 ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font: var(--md-sys-typescale-body-large);
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface);
+  transition:
+    background-color var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized),
+    color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+/* =============================================
+   🌊 리플 이펙트 (클릭 위치 기반)
+   material-web의 md-ripple 구현을 CSS+JS로 재현
+   ============================================= */
+@keyframes md-ripple-expand {
+  from {
+    transform: translate(var(--ripple-x, -50%), var(--ripple-y, -50%)) scale(0);
+    opacity: var(--md-ripple-pressed-opacity);
+  }
+  to {
+    transform: translate(var(--ripple-x, -50%), var(--ripple-y, -50%)) scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-surface .ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--md-ripple-pressed-color, var(--md-sys-color-on-surface));
+  pointer-events: none;
+  width: 200px;
+  height: 200px;
+  margin-left: -100px;
+  margin-top: -100px;
+  animation: md-ripple-expand var(--md-ripple-duration, 550ms) var(--md-sys-motion-easing-standard) forwards;
+}
+
+/* =============================================
+   Top App Bar (향상)
+   ============================================= */
+.top-app-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 64px;
+  padding: 0 8px 0 4px;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.top-app-bar__title {
+  font: var(--md-sys-typescale-title-large);
+  color: var(--md-sys-color-on-surface);
+  flex: 1;
+  padding-left: 12px;
+}
+
+/* =============================================
+   Navigation Rail (공식 M3 스펙 정밀 구현)
+   Active Indicator: 너비 56px → 64px 모핑 모션
+   ============================================= */
+.nav-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+  height: 100%;
+  padding: 12px 0;
+  background-color: var(--md-sys-color-surface);
+  gap: 4px;
+  overflow-y: auto;
+  transition: background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.nav-rail__fab {
+  margin-bottom: 20px;
+}
+
+.nav-rail__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 4px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  width: 100%;
+  position: relative;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* M3 Active Indicator — 알약(pill) + 모핑 모션 */
+.nav-rail__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+  transition:
+    background-color var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
+    width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized);
+}
+
+.nav-rail__item:hover .nav-rail__indicator {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover-opacity), transparent);
+}
+
+.nav-rail__item:active .nav-rail__indicator {
+  transform: scale(0.92);
+}
+
+.nav-rail__item[aria-selected="true"] .nav-rail__indicator {
+  background-color: var(--md-sys-color-secondary-container);
+  width: 56px;
+}
+
+.nav-rail__item[aria-selected="true"] .nav-rail__indicator .material-symbols-outlined {
+  color: var(--md-sys-color-on-secondary-container);
+  font-variation-settings: 'FILL' 1;
+}
+
+.nav-rail__label {
+  font: var(--md-sys-typescale-label-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.nav-rail__item[aria-selected="true"] .nav-rail__label {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+/* =============================================
+   Extended FAB — M3 Tonal Elevation + 리플
+   ============================================= */
+.fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  min-width: 56px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font: var(--md-sys-typescale-label-large);
+  cursor: pointer;
+  box-shadow: var(--md-sys-elevation-level3);
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    box-shadow var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized);
+}
+
+/* State Layer */
+.fab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-primary-container);
+  opacity: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.fab:hover {
+  box-shadow: var(--md-sys-elevation-level4);
+  transform: translateY(-1px);
+}
+
+.fab:hover::after {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.fab:active {
+  transform: scale(0.95);
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.fab:active::after {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+/* 작은 FAB (Nav Rail용) */
+.fab--small {
+  height: 56px;
+  width: 56px;
+  padding: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+/* =============================================
+   Icon Button — M3 State Layer 정밀 구현
+   ============================================= */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* State Layer (::before로 구현) */
+.icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.icon-btn:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.icon-btn:focus-visible::before {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+
+.icon-btn:active::before {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+.icon-btn:active {
+  transform: scale(0.88);
+  transition: transform var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+.icon-btn--filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.icon-btn--filled:hover {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.icon-btn--tonal {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.icon-btn[aria-pressed="true"] .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1;
+  color: var(--md-sys-color-primary);
+}
+
+/* =============================================
+   Search Bar — 확장 애니메이션 강화
+   ============================================= */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  width: 100%;
+  position: relative;
+  transition:
+    background-color var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
+    box-shadow var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized);
+}
+
+.search-bar:focus-within {
+  background-color: var(--md-sys-color-surface-container-highest);
+  box-shadow: var(--md-sys-elevation-level2);
+  transform: scale(1.02);
+}
+
+.search-bar__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: var(--md-sys-typescale-body-large);
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+}
+
+.search-bar__input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  transition: color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.search-bar:focus-within .search-bar__input::placeholder {
+  color: var(--md-sys-color-outline);
+}
+
+.search-bar__icon {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 24px;
+  transition: color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.search-bar:focus-within .search-bar__icon {
+  color: var(--md-sys-color-primary);
+}
+
+/* =============================================
+   Note Card — Tonal Elevation + Staggered 등장
+   material-web 카드 스펙 반영
+   ============================================= */
+
+/* 카드 등장 애니메이션 */
+@keyframes card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container-low);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+
+  /* 등장 애니메이션 */
+  animation: card-entrance var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate) both;
+  animation-delay: calc(var(--card-index, 0) * 50ms);
+
+  transition:
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* State Layer */
+.note-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.note-card:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.note-card:hover {
+  box-shadow: var(--md-sys-elevation-level1);
+  transform: translateY(-2px);
+}
+
+.note-card:active {
+  transform: scale(0.98);
+}
+
+.note-card:active::before {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+.note-card--selected {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-outline);
+}
+
+.note-card--selected::before {
+  background: var(--md-sys-color-on-secondary-container);
+}
+
+.note-card__title {
+  font: var(--md-sys-typescale-title-medium);
+  color: var(--md-sys-color-on-surface);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.note-card__preview {
+  font: var(--md-sys-typescale-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.note-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.note-card__date {
+  font: var(--md-sys-typescale-label-small);
+  color: var(--md-sys-color-outline);
+}
+
+.note-card__actions {
+  display: flex;
+  gap: 0;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+    transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized);
+}
+
+.note-card:hover .note-card__actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.note-card__pin {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--md-sys-color-primary);
+  font-size: 18px;
+  z-index: 1;
+}
+
+/* =============================================
+   Chip — State Layer + 부드러운 전환
+   ============================================= */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-label-large);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+/* State Layer */
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.chip:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+.chip--selected {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.chip--input {
+  padding-right: 8px;
+}
+
+.chip__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  font-size: 18px;
+  transition: color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+.chip__delete:hover {
+  color: var(--md-sys-color-error);
+}
+
+/* =============================================
+   Dialog — 정밀 M3 애니메이션
+   @starting-style + spring easing
+   ============================================= */
+.md-dialog {
+  border: none;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  padding: 24px;
+  min-width: 280px;
+  max-width: 560px;
+  box-shadow: var(--md-sys-elevation-level3);
+
+  /* 닫힌 상태 (퇴장 목표) */
+  opacity: 0;
+  transform: scale(0.85) translateY(20px);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--md-sys-motion-duration-medium2);
+  transition-timing-function: var(--md-sys-motion-easing-emphasized-accelerate);
+  transition-behavior: allow-discrete;
+}
+
+/* 열린 상태 */
+.md-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition-timing-function: var(--md-sys-motion-easing-emphasized-decelerate);
+  transition-duration: var(--md-sys-motion-duration-medium4);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+}
+
+/* 배경 오버레이 */
+.md-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  transition:
+    background-color var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+    display var(--md-sys-motion-duration-medium2) allow-discrete,
+    overlay var(--md-sys-motion-duration-medium2) allow-discrete;
+}
+
+.md-dialog[open]::backdrop {
+  background-color: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+
+  @starting-style {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+.md-dialog__title {
+  font: var(--md-sys-typescale-headline-small);
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 16px;
+}
+
+.md-dialog__content {
+  font: var(--md-sys-typescale-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.md-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* =============================================
+   Buttons — M3 State Layer + 리플
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  font: var(--md-sys-typescale-label-large);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+/* State Layer */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.btn:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:active::before {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+.btn--text {
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  padding: 0 12px;
+}
+
+.btn--text::before {
+  background: var(--md-sys-color-primary);
+}
+
+.btn--filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.btn--filled::before {
+  background: var(--md-sys-color-on-primary);
+}
+
+.btn--filled:hover {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.btn--tonal {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.btn--tonal::before {
+  background: var(--md-sys-color-on-secondary-container);
+}
+
+.btn--outlined {
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline);
+}
+
+.btn--outlined::before {
+  background: var(--md-sys-color-primary);
+}
+
+.btn--danger {
+  background-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+}
+
+.btn--danger::before {
+  background: var(--md-sys-color-on-error);
+}
+
+/* =============================================
+   Snackbar — 향상된 모션
+   ============================================= */
+@keyframes snackbar-enter {
+  from {
+    transform: translateX(-50%) translateY(100%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes snackbar-exit {
+  from {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50%) translateY(100%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.snackbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 288px;
+  max-width: 560px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: var(--md-sys-typescale-body-medium);
+  box-shadow: var(--md-sys-elevation-level3);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.snackbar--visible {
+  pointer-events: auto;
+  animation: snackbar-enter var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+.snackbar--exiting {
+  animation: snackbar-exit var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized-accelerate) forwards;
+}
+
+.snackbar__text {
+  flex: 1;
+}
+
+.snackbar__action {
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-inverse-primary);
+  font: var(--md-sys-typescale-label-large);
+  cursor: pointer;
+  padding: 0 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+.snackbar__action:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-inverse-primary) 12%, transparent);
+}
+
+/* =============================================
+   Divider — 그라데이션 페이드
+   ============================================= */
+.divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--md-sys-color-outline-variant) 20%,
+    var(--md-sys-color-outline-variant) 80%,
+    transparent
+  );
+  border: none;
+  margin: 0;
+}
+
+/* =============================================
+   Tooltip — 스프링 모션
+   ============================================= */
+.tooltip-wrapper {
+  position: relative;
+}
+
+.tooltip-wrapper::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.8) translateY(4px);
+  padding: 6px 12px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: var(--md-sys-typescale-body-small);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized-decelerate);
+  z-index: 100;
+}
+
+.tooltip-wrapper:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1) translateY(0);
+  transition-delay: 200ms;
+}
+
+/* =============================================
+   포맷팅 툴바 — 그라데이션 구분선
+   ============================================= */
+.format-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  flex-wrap: wrap;
+  background: linear-gradient(
+    to bottom,
+    var(--md-sys-color-surface-container-lowest) 0%,
+    var(--md-sys-color-surface) 100%
+  );
+}
+
+.format-toolbar__separator {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--md-sys-color-outline-variant),
+    transparent
+  );
+  margin: 0 6px;
+}
+
+/* =============================================
+   라벨 칩 그룹
+   ============================================= */
+.chip-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+/* =============================================
+   빈 상태 (Empty State) — 향상된 비주얼
+   ============================================= */
+@keyframes empty-state-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  height: 100%;
+}
+
+.empty-state__icon {
+  font-size: 56px;
+  color: var(--md-sys-color-outline);
+  animation: empty-state-float 3s var(--md-sys-motion-easing-standard) infinite;
+  opacity: 0.6;
+}
+
+.empty-state__title {
+  font: var(--md-sys-typescale-title-large);
+  color: var(--md-sys-color-on-surface);
+}
+
+.empty-state__description {
+  font: var(--md-sys-typescale-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+/* =============================================
+   스크롤바 커스텀 (M3 톤)
+   ============================================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  border: 1px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--md-sys-color-outline);
+}
+
+/* Firefox 스크롤바 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+}
+
+/* ── Material Symbols 기본 세팅 ── */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  user-select: none;
+  transition: font-variation-settings var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+/* =============================================
+   🌈 테마 전환 원형 Reveal 애니메이션 (M3 View Transitions)
+   ============================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: clipPathReveal var(--md-sys-motion-duration-long2, 500ms) var(--md-sys-motion-easing-emphasized) forwards;
+}
+
+@keyframes clipPathReveal {
+  from {
+    clip-path: circle(0% at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(125% at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+
+/* =============================================
+   🖼️ 에디터 이미지 스타일링 (Premium Custom)
+   ============================================= */
+.editor-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-level2);
+  margin: 12px 0;
+  display: block;
+  transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.editor-image:hover {
+  transform: scale(1.01);
+  box-shadow: var(--md-sys-elevation-level3);
+}
+
+/* 이미지 드래그오버 비주얼 헬퍼 */
+.editor-content--dragover {
+  outline: 2px dashed var(--md-sys-color-primary) !important;
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 4%, transparent) !important;
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* =============================================
+   🔘 버전 선택 세그먼트 컨트롤 (v1 vs v2)
+   ============================================= */
+.version-select {
+  display: inline-flex;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+  height: 32px;
+  margin-right: 8px;
+  background-color: var(--md-sys-color-surface-container-low);
+  transition: border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  align-self: center;
+}
+
+.version-btn {
+  border: none;
+  background: transparent;
+  padding: 0 16px;
+  font: var(--md-sys-typescale-label-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 세그먼트 경계선 */
+.version-btn:not(:last-child) {
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* 마우스 호버 시 State Layer */
+.version-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.version-btn:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+/* 선택(액티브) 상태 */
+.version-btn[aria-pressed="true"] {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 700;
+}
+
+.version-btn[aria-pressed="true"]::before {
+  background: var(--md-sys-color-on-secondary-container);
+}

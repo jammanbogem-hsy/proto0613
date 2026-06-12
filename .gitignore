@@ -1,0 +1,12 @@
+# Figma 대용량 디자인 시안 제외 (57MB)
+*.fig
+
+# OS 생성 불필요 파일
+.DS_Store
+Thumbs.db
+
+# 에이전트 및 IDE 설정 관련 캐시/데이터 폴더 제외
+.gemini/
+.antigravity/
+.vscode/
+node_modules/

@@ -1,0 +1,289 @@
+/* =============================================
+   tokens.css — Material 3 디자인 토큰 (확장판)
+   material-components/material-web 공식 스펙 기반
+   State Layer, Tonal Elevation, Ripple 토큰 포함
+   ============================================= */
+
+/* ── 라이트 모드 (기본) ── */
+:root {
+  /* ── Primary 팔레트 ── */
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d3e3fd;
+  --md-sys-color-on-primary-container: #062e6f;
+  --md-sys-color-primary-fixed: #d3e3fd;
+  --md-sys-color-primary-fixed-dim: #a8c7fa;
+  --md-sys-color-on-primary-fixed: #041e49;
+  --md-sys-color-on-primary-fixed-variant: #0842a0;
+
+  /* ── Secondary 팔레트 ── */
+  --md-sys-color-secondary: #00639b;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #c2e7ff;
+  --md-sys-color-on-secondary-container: #001d35;
+  --md-sys-color-secondary-fixed: #c2e7ff;
+  --md-sys-color-secondary-fixed-dim: #7fcfff;
+
+  /* ── Tertiary 팔레트 ── */
+  --md-sys-color-tertiary: #146c2e;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #c4eed0;
+  --md-sys-color-on-tertiary-container: #072711;
+
+  /* ── Error 팔레트 ── */
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+
+  /* ── Surface 계열 (핵심!) ── */
+  --md-sys-color-surface: #fef7ff;
+  --md-sys-color-surface-dim: #ded8e1;
+  --md-sys-color-surface-bright: #fef7ff;
+  --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-on-surface-variant: #49454f;
+
+  /* ── Surface Container 5단계 (M3 핵심 계층) ── */
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f7f2fa;
+  --md-sys-color-surface-container: #f3edf7;
+  --md-sys-color-surface-container-high: #ece6f0;
+  --md-sys-color-surface-container-highest: #e6e0e9;
+
+  /* ── Surface Tint (Tonal Elevation 핵심) ── */
+  --md-sys-color-surface-tint: #6750a4;
+
+  /* ── Outline ── */
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-outline-variant: #cac4d0;
+
+  /* ── Inverse ── */
+  --md-sys-color-inverse-surface: #322f35;
+  --md-sys-color-inverse-on-surface: #f5eff7;
+  --md-sys-color-inverse-primary: #a8c7fa;
+
+  /* ── 기타 ── */
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-background: #fef7ff;
+  --md-sys-color-on-background: #1d1b20;
+
+  /* ══════════════════════════════════════════
+     State Layer (M3 핵심 인터랙션 시스템)
+     material-web 공식 오파시티 값
+     ══════════════════════════════════════════ */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+  --md-sys-state-pressed-opacity: 0.12;
+  --md-sys-state-dragged-opacity: 0.16;
+
+  /* ══════════════════════════════════════════
+     리플 토큰
+     ══════════════════════════════════════════ */
+  --md-ripple-hover-color: var(--md-sys-color-on-surface);
+  --md-ripple-hover-opacity: 0.08;
+  --md-ripple-pressed-color: var(--md-sys-color-on-surface);
+  --md-ripple-pressed-opacity: 0.12;
+  --md-ripple-duration: 550ms;
+
+  /* ══════════════════════════════════════════
+     엘리베이션 (Tonal Elevation 포함)
+     M3에서는 다크모드에서 그림자 대신
+     surface-tint으로 밝기 변화를 줌
+     ══════════════════════════════════════════ */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1:
+    0px 1px 2px rgba(0, 0, 0, 0.3),
+    0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level2:
+    0px 1px 2px rgba(0, 0, 0, 0.3),
+    0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level3:
+    0px 4px 8px 3px rgba(0, 0, 0, 0.15),
+    0px 1px 3px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-level4:
+    0px 6px 10px 4px rgba(0, 0, 0, 0.15),
+    0px 2px 3px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-level5:
+    0px 8px 12px 6px rgba(0, 0, 0, 0.15),
+    0px 4px 4px rgba(0, 0, 0, 0.3);
+
+  /* Tonal Elevation — Surface + Tint 혼합 */
+  --md-sys-surface-tint-level0: var(--md-sys-color-surface);
+  --md-sys-surface-tint-level1: color-mix(in srgb, var(--md-sys-color-surface-tint) 5%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level2: color-mix(in srgb, var(--md-sys-color-surface-tint) 8%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level3: color-mix(in srgb, var(--md-sys-color-surface-tint) 11%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level4: color-mix(in srgb, var(--md-sys-color-surface-tint) 12%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level5: color-mix(in srgb, var(--md-sys-color-surface-tint) 14%, var(--md-sys-color-surface));
+
+  /* ══════════════════════════════════════════
+     타이포그래피 (Google Sans 우선, Noto Sans KR 폴백)
+     ══════════════════════════════════════════ */
+  --md-sys-typescale-display-large: 400 3.5625rem/4rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-display-medium: 400 2.8125rem/3.25rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-display-small: 400 2.25rem/2.75rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+
+  --md-sys-typescale-headline-large: 400 2rem/2.5rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-headline-medium: 400 1.75rem/2.25rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-headline-small: 400 1.5rem/2rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+
+  --md-sys-typescale-title-large: 400 1.375rem/1.75rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-title-medium: 500 1rem/1.5rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-title-small: 500 0.875rem/1.25rem 'Google Sans', 'Roboto', 'Noto Sans KR', sans-serif;
+
+  --md-sys-typescale-body-large: 400 1rem/1.625rem 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-body-medium: 400 0.875rem/1.25rem 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-body-small: 400 0.75rem/1rem 'Roboto', 'Noto Sans KR', sans-serif;
+
+  --md-sys-typescale-label-large: 500 0.875rem/1.25rem 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-label-medium: 500 0.75rem/1rem 'Roboto', 'Noto Sans KR', sans-serif;
+  --md-sys-typescale-label-small: 500 0.6875rem/1rem 'Roboto', 'Noto Sans KR', sans-serif;
+
+  /* ══════════════════════════════════════════
+     모션 (material-web 공식 duration/easing)
+     ══════════════════════════════════════════ */
+  --md-sys-motion-duration-short1: 50ms;
+  --md-sys-motion-duration-short2: 100ms;
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium1: 250ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-medium3: 350ms;
+  --md-sys-motion-duration-medium4: 400ms;
+  --md-sys-motion-duration-long1: 450ms;
+  --md-sys-motion-duration-long2: 500ms;
+  --md-sys-motion-duration-long3: 550ms;
+  --md-sys-motion-duration-long4: 600ms;
+  --md-sys-motion-duration-extra-long1: 700ms;
+  --md-sys-motion-duration-extra-long2: 800ms;
+
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* spring easing (M3 latest spec) */
+  --md-sys-motion-easing-spring: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%,
+    0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50%, 1.015 55%, 1.017 63.9%,
+    1.001 85.6%, 1
+  );
+
+  /* ══════════════════════════════════════════
+     셰이프 (Border Radius)
+     ══════════════════════════════════════════ */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+}
+
+/* ══════════════════════════════════════════
+   다크 모드 — Tonal Elevation + 정밀 컬러
+   ══════════════════════════════════════════ */
+[data-theme="dark"] {
+  /* ── Primary ── */
+  --md-sys-color-primary: #a8c7fa;
+  --md-sys-color-on-primary: #062e6f;
+  --md-sys-color-primary-container: #0842a0;
+  --md-sys-color-on-primary-container: #d3e3fd;
+  --md-sys-color-primary-fixed: #d3e3fd;
+  --md-sys-color-primary-fixed-dim: #a8c7fa;
+  --md-sys-color-on-primary-fixed: #041e49;
+  --md-sys-color-on-primary-fixed-variant: #0842a0;
+
+  /* ── Secondary ── */
+  --md-sys-color-secondary: #7fcfff;
+  --md-sys-color-on-secondary: #003355;
+  --md-sys-color-secondary-container: #004a77;
+  --md-sys-color-on-secondary-container: #c2e7ff;
+
+  /* ── Tertiary ── */
+  --md-sys-color-tertiary: #a8dab5;
+  --md-sys-color-on-tertiary: #0a3818;
+  --md-sys-color-tertiary-container: #205232;
+  --md-sys-color-on-tertiary-container: #c4eed0;
+
+  /* ── Error ── */
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+
+  /* ── Surface (다크모드 핵심) ── */
+  --md-sys-color-surface: #141218;
+  --md-sys-color-surface-dim: #141218;
+  --md-sys-color-surface-bright: #3b383e;
+  --md-sys-color-on-surface: #e6e0e9;
+  --md-sys-color-on-surface-variant: #cac4d0;
+
+  /* ── Surface Container 5단계 (다크 전용 톤) ── */
+  --md-sys-color-surface-container-lowest: #0f0d13;
+  --md-sys-color-surface-container-low: #1d1b20;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-surface-container-highest: #36343b;
+
+  /* ── Surface Tint ── */
+  --md-sys-color-surface-tint: #d0bcff;
+
+  /* ── Outline ── */
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #49454f;
+
+  /* ── Inverse ── */
+  --md-sys-color-inverse-surface: #e6e0e9;
+  --md-sys-color-inverse-on-surface: #322f35;
+  --md-sys-color-inverse-primary: #0b57d0;
+
+  /* ── 기타 ── */
+  --md-sys-color-background: #141218;
+  --md-sys-color-on-background: #e6e0e9;
+
+  /* ── 다크모드 엘리베이션 ── */
+  --md-sys-elevation-level1:
+    0px 1px 3px 1px rgba(0, 0, 0, 0.4),
+    0px 1px 2px rgba(0, 0, 0, 0.6);
+  --md-sys-elevation-level2:
+    0px 2px 6px 2px rgba(0, 0, 0, 0.4),
+    0px 1px 2px rgba(0, 0, 0, 0.6);
+  --md-sys-elevation-level3:
+    0px 4px 8px 3px rgba(0, 0, 0, 0.4),
+    0px 1px 3px rgba(0, 0, 0, 0.6);
+
+  /* ── Tonal Elevation — 다크모드에서 surface-tint 혼합 ── */
+  --md-sys-surface-tint-level1: color-mix(in srgb, var(--md-sys-color-surface-tint) 5%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level2: color-mix(in srgb, var(--md-sys-color-surface-tint) 8%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level3: color-mix(in srgb, var(--md-sys-color-surface-tint) 11%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level4: color-mix(in srgb, var(--md-sys-color-surface-tint) 12%, var(--md-sys-color-surface));
+  --md-sys-surface-tint-level5: color-mix(in srgb, var(--md-sys-color-surface-tint) 14%, var(--md-sys-color-surface));
+}
+
+/* ══════════════════════════════════════════
+   모션 감소 선호 대응 (접근성)
+   ══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-motion-duration-short1: 0ms;
+    --md-sys-motion-duration-short2: 0ms;
+    --md-sys-motion-duration-short3: 0ms;
+    --md-sys-motion-duration-short4: 0ms;
+    --md-sys-motion-duration-medium1: 0ms;
+    --md-sys-motion-duration-medium2: 0ms;
+    --md-sys-motion-duration-medium3: 0ms;
+    --md-sys-motion-duration-medium4: 0ms;
+    --md-sys-motion-duration-long1: 0ms;
+    --md-sys-motion-duration-long2: 0ms;
+    --md-sys-motion-duration-long3: 0ms;
+    --md-sys-motion-duration-long4: 0ms;
+    --md-sys-motion-duration-extra-long1: 0ms;
+    --md-sys-motion-duration-extra-long2: 0ms;
+    --md-ripple-duration: 0ms;
+  }
+}

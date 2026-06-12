@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Material 3 디자인 시스템으로 만든 프리미엄 노트테이킹 웹앱. 검색, 라벨, 다크모드를 지원합니다.">
+  <title>M3 Notes — Material 3 노트앱</title>
+
+  <!-- Google Fonts: Roboto + Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Google Material Symbols (아이콘) -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <!-- 스타일시트 -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+  <!-- ================================================
+       메인 레이아웃: Nav Rail + Note List + Editor
+       ================================================ -->
+  <div class="app-layout">
+
+    <!-- ── 1. Navigation Rail (좌측 네비게이션) ── -->
+    <nav class="app-layout__nav" aria-label="메인 네비게이션">
+      <div class="nav-rail">
+        <!-- 새 노트 FAB -->
+        <div class="nav-rail__fab">
+          <button class="fab fab--small" data-action="create-note" aria-label="새 노트" id="fab-create">
+            <span class="material-symbols-outlined">edit</span>
+          </button>
+        </div>
+
+        <!-- 전체 노트 -->
+        <button class="nav-rail__item" data-nav="all" aria-selected="true" id="nav-all">
+          <div class="nav-rail__indicator">
+            <span class="material-symbols-outlined">note</span>
+          </div>
+          <span class="nav-rail__label">전체</span>
+        </button>
+
+        <!-- 즐겨찾기 -->
+        <button class="nav-rail__item" data-nav="favorites" aria-selected="false" id="nav-favorites">
+          <div class="nav-rail__indicator">
+            <span class="material-symbols-outlined">star</span>
+          </div>
+          <span class="nav-rail__label">즐겨찾기</span>
+        </button>
+
+        <!-- 휴지통 -->
+        <button class="nav-rail__item" data-nav="trash" aria-selected="false" id="nav-trash">
+          <div class="nav-rail__indicator">
+            <span class="material-symbols-outlined">delete</span>
+          </div>
+          <span class="nav-rail__label">휴지통</span>
+        </button>
+
+        <!-- 하단 여백 채우기 -->
+        <div style="flex:1;"></div>
+
+        <!-- 테마 전환 버튼 -->
+        <button class="icon-btn tooltip-wrapper" id="theme-toggle" data-tooltip="테마 전환" aria-label="테마 전환">
+          <span class="material-symbols-outlined">dark_mode</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── 2. 노트 리스트 패널 ── -->
+    <section class="app-layout__list" aria-label="노트 목록">
+      <!-- 리스트 헤더 -->
+      <header class="list-header">
+        <div class="list-header__top">
+          <h1 class="list-header__title" id="list-title">모든 노트</h1>
+          <span class="list-header__count" id="list-count">0개</span>
+        </div>
+        <!-- 검색바 -->
+        <div class="search-bar" role="search">
+          <span class="search-bar__icon material-symbols-outlined">search</span>
+          <input type="search"
+                 class="search-bar__input"
+                 id="search-input"
+                 placeholder="노트 검색..."
+                 aria-label="노트 검색">
+          <button class="icon-btn hidden" id="search-clear" aria-label="검색 초기화" style="width:32px;height:32px;">
+            <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+          </button>
+        </div>
+      </header>
+
+      <hr class="divider">
+
+      <!-- 빈 상태 -->
+      <div class="empty-state" id="empty-state">
+        <span class="empty-state__icon material-symbols-outlined" id="empty-icon">edit_note</span>
+        <h2 class="empty-state__title" id="empty-title">노트가 없어요</h2>
+        <p class="empty-state__description" id="empty-desc">새 노트를 만들어보세요!</p>
+      </div>
+
+      <!-- 노트 카드 목록 -->
+      <div class="note-list" id="note-list" role="list" aria-label="노트 목록">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ── 3. 에디터 패널 ── -->
+    <main class="app-layout__editor" aria-label="노트 에디터">
+
+      <!-- 에디터 빈 상태 -->
+      <div class="empty-state" id="editor-empty-state">
+        <span class="empty-state__icon material-symbols-outlined">edit_note</span>
+        <h2 class="empty-state__title">노트를 선택하세요</h2>
+        <p class="empty-state__description">왼쪽 목록에서 노트를 선택하거나 새 노트를 만들어보세요</p>
+      </div>
+
+      <!-- 에디터 메인 (기본 숨김) -->
+      <div id="editor-main" class="hidden" style="display:flex;flex-direction:column;height:100%;">
+        <!-- 에디터 헤더 -->
+        <header class="editor-header">
+          <div class="editor-header__left">
+            <!-- 모바일 뒤로가기 -->
+            <button class="icon-btn mobile-back-btn" id="mobile-back-btn" aria-label="뒤로가기">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+          </div>
+          <div class="editor-header__right">
+            <!-- 🔘 버전 선택 (버전 1 vs 버전 2) -->
+            <div class="version-select" role="group" aria-label="노트앱 버전 선택">
+              <button class="version-btn" data-version="1" id="version-v1" aria-pressed="false" title="버전 1 (기본 머티리얼 에디션)">v1</button>
+              <button class="version-btn" data-version="2" id="version-v2" aria-pressed="true" title="버전 2 (프리미엄 힙 에디션)">v2</button>
+            </div>
+
+            <!-- 고정 -->
+            <button class="icon-btn tooltip-wrapper" data-editor-action="toggle-pin" data-tooltip="고정" aria-label="노트 고정" aria-pressed="false">
+              <span class="material-symbols-outlined">push_pin</span>
+            </button>
+            <!-- 즐겨찾기 -->
+            <button class="icon-btn tooltip-wrapper" data-editor-action="toggle-fav" data-tooltip="즐겨찾기" aria-label="즐겨찾기" aria-pressed="false">
+              <span class="material-symbols-outlined">star</span>
+            </button>
+            <!-- 삭제 -->
+            <button class="icon-btn tooltip-wrapper" data-editor-action="delete" data-tooltip="삭제" aria-label="노트 삭제">
+              <span class="material-symbols-outlined">delete</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 제목 입력 -->
+        <input type="text"
+               class="editor-title-input"
+               id="editor-title"
+               placeholder="제목을 입력하세요"
+               aria-label="노트 제목">
+
+        <!-- 포맷팅 툴바 -->
+        <div class="format-toolbar" id="format-toolbar" role="toolbar" aria-label="텍스트 포맷팅">
+          <button class="icon-btn tooltip-wrapper" data-command="heading" data-tooltip="제목" aria-label="제목">
+            <span class="material-symbols-outlined" style="font-size:20px;">title</span>
+          </button>
+          <button class="icon-btn tooltip-wrapper" data-command="bold" data-tooltip="굵게" aria-label="굵게" aria-pressed="false">
+            <span class="material-symbols-outlined" style="font-size:20px;">format_bold</span>
+          </button>
+          <button class="icon-btn tooltip-wrapper" data-command="italic" data-tooltip="기울임" aria-label="기울임" aria-pressed="false">
+            <span class="material-symbols-outlined" style="font-size:20px;">format_italic</span>
+          </button>
+          <button class="icon-btn tooltip-wrapper" data-command="underline" data-tooltip="밑줄" aria-label="밑줄" aria-pressed="false">
+            <span class="material-symbols-outlined" style="font-size:20px;">format_underlined</span>
+          </button>
+          <button class="icon-btn tooltip-wrapper" data-command="strikethrough" data-tooltip="취소선" aria-label="취소선" aria-pressed="false">
+            <span class="material-symbols-outlined" style="font-size:20px;">strikethrough_s</span>
+          </button>
+
+          <div class="format-toolbar__separator"></div>
+
+          <button class="icon-btn tooltip-wrapper" data-command="unorderedList" data-tooltip="목록" aria-label="목록">
+            <span class="material-symbols-outlined" style="font-size:20px;">format_list_bulleted</span>
+          </button>
+          <button class="icon-btn tooltip-wrapper" data-command="orderedList" data-tooltip="번호 목록" aria-label="번호 목록">
+            <span class="material-symbols-outlined" style="font-size:20px;">format_list_numbered</span>
+          </button>
+          <button class="icon-btn tooltip-wrapper" data-command="checklist" data-tooltip="체크리스트" aria-label="체크리스트">
+            <span class="material-symbols-outlined" style="font-size:20px;">checklist</span>
+          </button>
+        </div>
+
+        <!-- 에디터 본문 (contentEditable) -->
+        <div class="editor-content"
+             id="editor-content"
+             contenteditable="true"
+             role="textbox"
+             aria-multiline="true"
+             aria-label="노트 본문"
+             data-placeholder="여기에 노트를 작성하세요..."></div>
+
+        <!-- 에디터 푸터 (메타 정보 & 라벨) -->
+        <footer class="editor-footer">
+          <div class="editor-footer__info">
+            <span id="editor-date"></span>
+            <span id="editor-char-count"></span>
+          </div>
+          <div class="editor-footer__labels" id="editor-labels">
+            <input type="text"
+                   class="label-input"
+                   id="label-input"
+                   placeholder="라벨 추가 ↵"
+                   aria-label="라벨 추가">
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================================================
+       모바일 하단 네비게이션
+       ================================================ -->
+  <nav class="bottom-nav" aria-label="모바일 네비게이션">
+    <button class="bottom-nav__item" data-nav="all" aria-selected="true" id="bnav-all">
+      <div class="bottom-nav__indicator">
+        <span class="material-symbols-outlined">note</span>
+      </div>
+      <span class="bottom-nav__label">전체</span>
+    </button>
+    <button class="bottom-nav__item" data-nav="favorites" aria-selected="false" id="bnav-favorites">
+      <div class="bottom-nav__indicator">
+        <span class="material-symbols-outlined">star</span>
+      </div>
+      <span class="bottom-nav__label">즐겨찾기</span>
+    </button>
+    <button class="bottom-nav__item" data-nav="trash" aria-selected="false" id="bnav-trash">
+      <div class="bottom-nav__indicator">
+        <span class="material-symbols-outlined">delete</span>
+      </div>
+      <span class="bottom-nav__label">휴지통</span>
+    </button>
+  </nav>
+
+  <!-- 모바일 FAB -->
+  <div class="mobile-fab">
+    <button class="fab" data-action="create-note" aria-label="새 노트" id="mobile-fab-create">
+      <span class="material-symbols-outlined">edit</span>
+      <span>새 노트</span>
+    </button>
+  </div>
+
+  <!-- ================================================
+       삭제 확인 다이얼로그
+       ================================================ -->
+  <dialog class="md-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <h2 class="md-dialog__title" id="delete-dialog-title">노트 영구 삭제</h2>
+    <p class="md-dialog__content" id="delete-dialog-content">
+      이 노트를 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.
+    </p>
+    <div class="md-dialog__actions">
+      <button class="btn btn--text" id="delete-cancel-btn">취소</button>
+      <button class="btn btn--danger" id="delete-confirm-btn">삭제</button>
+    </div>
+  </dialog>
+
+  <!-- ================================================
+       스낵바 (알림 토스트)
+       ================================================ -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span class="snackbar__text" id="snackbar-text"></span>
+    <button class="snackbar__action hidden" id="snackbar-action"></button>
+  </div>
+
+  <!-- JavaScript 모듈 (순서 중요!) -->
+  <script src="js/noteStore.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
