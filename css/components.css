@@ -370,6 +370,7 @@ body {
 .note-card {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0; /* 좁은 공간에서도 카드가 찌그러지지 않도록 뼈대 고정! */
   gap: 8px;
   padding: 16px;
   border-radius: var(--md-sys-shape-corner-medium);
