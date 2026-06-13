@@ -1,5 +1,5 @@
-/* 전역 버전 설정 (1: 기본 머티리얼 에디션, 2: 프리미엄 힙 에디션) */
-window.APP_VERSION = localStorage.getItem('md3-notes-version') === '1' ? 1 : 2;
+/* 전역 버전 설정 (폴백용) */
+window.APP_VERSION = window.APP_VERSION || (localStorage.getItem('md3-notes-version') === '1' ? 1 : 2);
 
 const App = (() => {
   /* ── 현재 네비게이션 상태 ── */
@@ -94,6 +94,9 @@ const App = (() => {
      ================================================ */
   function _bindRippleEffect() {
     document.addEventListener('pointerdown', (e) => {
+      /* 버전 1일 때는 물결 리플 이펙트 차단! */
+      if (window.APP_VERSION === 1) return;
+
       /* 리플 대상: .ripple-surface 또는 .fab, .btn, .note-card */
       const target = e.target.closest('.ripple-surface, .fab, .btn, .note-card');
       if (!target) return;
@@ -757,11 +760,14 @@ const App = (() => {
     }
   }
 
-  /* ── 버전 선택 버튼 이벤트 바인딩 ── */
+  /* ── 버전 선택 버튼 이벤트 바인딩 (화면 튕김 방지 SPA 갱신형!) ── */
   function _bindVersionToggle() {
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.version-btn');
       if (!btn) return;
+
+      e.preventDefault();
+      e.stopPropagation();
 
       const targetVersion = parseInt(btn.dataset.version, 10);
       if (window.APP_VERSION === targetVersion) return; // 이미 동일 버전이면 동작하지 않음
@@ -769,18 +775,24 @@ const App = (() => {
       /* 스토리지에 버전 저장 */
       localStorage.setItem('md3-notes-version', targetVersion);
       window.APP_VERSION = targetVersion;
+      document.documentElement.setAttribute('data-app-version', targetVersion);
 
       _syncVersionUI();
 
-      /* 알림창 띄우기 & 찰나의 딜레이 후 새로고침 */
-      const msg = targetVersion === 1 
-        ? '기본 머티리얼 에디션(v1)으로 전환합니다! 🔒' 
-        : '프리미엄 힙 에디션(v2)으로 전환합니다! ⚡';
-      _showSnackbar(msg);
+      /* 🔄 페이지 전체 새로고침 없이 즉시 화면 업데이트! */
+      _renderNoteList(); // 목록 즉시 리렌더링 (휴지통 버튼 등 제어)
 
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
+      /* 에디터 내부의 라벨 칩들도 갱신하기 위해 현재 열려있는 노트 재로드 */
+      const currentNoteId = Editor.getCurrentNoteId();
+      if (currentNoteId) {
+        Editor.openNote(currentNoteId);
+      }
+
+      /* 알림창 띄우기 (튕김 유발하는 reload() 완전 제거!) */
+      const msg = targetVersion === 1 
+        ? '기본 머티리얼 에디션(v1)으로 즉시 전환되었습니다! 🔒' 
+        : '프리미엄 힙 에디션(v2)으로 즉시 전환되었습니다! ⚡';
+      _showSnackbar(msg);
     });
   }
 

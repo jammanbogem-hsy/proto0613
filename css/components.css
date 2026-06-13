@@ -1086,3 +1086,75 @@ body {
 .version-btn[aria-pressed="true"]::before {
   background: var(--md-sys-color-on-secondary-container);
 }
+
+/* =============================================
+   🔌 [data-app-version="1"] 버전 1 (클래식/기본 머티리얼) 스타일 깎기
+   버전 2(프리미엄)의 화려한 둥근 모서리와 애니메이션을 싹 빼서 투박함을 부각시킵니다!
+   ============================================= */
+
+/* 1. 둥근 모서리(Radius) 깎기 -> 각진 머티리얼 느낌 */
+[data-app-version="1"] .note-card,
+[data-app-version="1"] .btn,
+[data-app-version="1"] .fab,
+[data-app-version="1"] .md-dialog,
+[data-app-version="1"] .chip,
+[data-app-version="1"] .search-bar,
+[data-app-version="1"] .nav-rail__indicator,
+[data-app-version="1"] .bottom-nav__indicator {
+  border-radius: 4px !important;
+}
+
+/* 2. 에디터 3단 입체감 단색 플랫화 */
+[data-app-version="1"] .app-layout__editor {
+  background-color: var(--md-sys-color-surface) !important;
+}
+[data-app-version="1"] .editor-footer {
+  background: var(--md-sys-color-surface) !important;
+  border-top: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+[data-app-version="1"] .format-toolbar {
+  background: var(--md-sys-color-surface) !important;
+}
+
+/* 3. 노트 카드 호버 시 둥실 떠오르는 애니메이션 및 스태거드 페이드인 제거 */
+[data-app-version="1"] .note-card {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+[data-app-version="1"] .note-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+[data-app-version="1"] .note-card:active {
+  transform: none !important;
+}
+[data-app-version="1"] .note-card--selected {
+  background-color: var(--md-sys-color-primary-container) !important;
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+/* 4. 리플 이펙트 물결 파동 안 보이게 가리기 */
+[data-app-version="1"] .ripple-effect {
+  display: none !important;
+}
+
+/* 5. 네비게이션 인디케이터 알약 모핑 모션 차단 */
+[data-app-version="1"] .nav-rail__indicator,
+[data-app-version="1"] .bottom-nav__indicator {
+  width: 48px !important;
+  transition: none !important;
+}
+[data-app-version="1"] .nav-rail__item:active .nav-rail__indicator {
+  transform: none !important;
+}
+[data-app-version="1"] .nav-rail__label,
+[data-app-version="1"] .bottom-nav__label {
+  font-weight: normal !important;
+}
+[data-app-version="1"] .nav-rail__item[aria-selected="true"] .nav-rail__label,
+[data-app-version="1"] .bottom-nav__item[aria-selected="true"] .bottom-nav__label {
+  font-weight: normal !important;
+}
